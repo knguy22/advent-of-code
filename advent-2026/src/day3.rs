@@ -1,3 +1,4 @@
+#[allow(dead_code)]
 pub fn run() {
     let input = include_str!("../files/day3.txt");
 

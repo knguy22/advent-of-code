@@ -1,6 +1,4 @@
 use std::fs;
-use std::cmp::max;
-use itertools::Itertools;
 
 const INPUT_PATH: &str = "./files/day2.txt";
 
@@ -11,19 +9,10 @@ pub fn run() {
     let distance = compute_distance(&color_order, &content);
     println!("First Day 2 Answer: {distance}");
 
-    let best_distance = best_content_distance(&color_order, &content);
+    let best_color_order: String = String::from("rvbgyo"); // reverse order except r
+    let best_content = reorder_content(&best_color_order, &content);
+    let best_distance = compute_distance(&color_order, &best_content);
     println!("Second Day 2 Answer: {best_distance}")
-}
-
-fn best_content_distance(color_order: &String, content: &str) -> usize {
-    let mut best_distance = 0;
-    for perm in color_order.chars().permutations(color_order.len()).unique() {
-        let order_perm = perm.iter().collect::<String>();
-        let tmp_content = reorder_content(&order_perm, content);
-        let tmp_distance = compute_distance(&color_order, &tmp_content);
-        best_distance = max(best_distance, tmp_distance);
-    }
-    best_distance
 }
 
 fn reorder_content(color_order: &String, content: &str) -> String {
