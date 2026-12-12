@@ -1,11 +1,13 @@
 use std::collections::HashSet;
 
+type Coor = (usize, usize);
+type Delta = (i32, i32);
+
 #[allow(dead_code)]
 pub fn run() {
     let input = include_str!("../files/day3.txt");
     let lines: Vec<String> = input.split("\n").map(|s| s.to_string()).collect();
 
-    let mut by_row = vec![HashSet::new(); lines.len()];
     let mut coords = HashSet::new();
     let mut coords_vec = Vec::new();
 
@@ -13,7 +15,6 @@ pub fn run() {
     for (i, line) in lines.iter().enumerate() {
         for (j, c) in line.chars().enumerate() {
             if c == '#' {
-                by_row[i].insert(j);
                 coords_vec.push((i, j));
                 coords.insert((i, j));
             }
@@ -27,7 +28,7 @@ pub fn run() {
     println!("Second Day 3 Answer: {second_answer}");
 }
 
-fn count_squares(coords: &HashSet<(usize, usize)>, coords_vec: &[(usize, usize)], lines: &[String], no_rotate: bool) -> usize {
+fn count_squares(coords: &HashSet<Coor>, coords_vec: &[Coor], lines: &[String], no_rotate: bool) -> usize {
     let mut squares = HashSet::new();
     let dims = (lines.len(), lines[0].len());
     for (i, top_left) in coords_vec.iter().enumerate() {
@@ -50,7 +51,7 @@ fn count_squares(coords: &HashSet<(usize, usize)>, coords_vec: &[(usize, usize)]
             };
             if coords.get(&bot_left).is_none() {continue}
 
-            let mut square: [(usize, usize); 4] = [*top_left, *top_right, bot_left, bot_right];
+            let mut square: [Coor; 4] = [*top_left, *top_right, bot_left, bot_right];
             square.sort();
             squares.insert((square[0], square[1], square[2], square[3]));
         }
@@ -59,11 +60,11 @@ fn count_squares(coords: &HashSet<(usize, usize)>, coords_vec: &[(usize, usize)]
     squares.len()
 }
 
-fn delta(i: usize, j: usize, i2: usize, j2: usize) -> (i32, i32) {
+fn delta(i: usize, j: usize, i2: usize, j2: usize) -> Delta {
     (i2 as i32 - i as i32, j2 as i32 - j as i32)
 }
 
-fn apply_delta(i: usize, j: usize, delta: (i32, i32), dims: (usize, usize)) -> Option<(usize, usize)> {
+fn apply_delta(i: usize, j: usize, delta: Delta, dims: Coor) -> Option<Coor> {
     let new_i = match usize::try_from(i as i32 + delta.0) {
         Ok(val) => val,
         Err(_) => return None
@@ -80,6 +81,6 @@ fn apply_delta(i: usize, j: usize, delta: (i32, i32), dims: (usize, usize)) -> O
     Some((new_i, new_j))
 }
 
-fn rotate(delta: (i32, i32)) -> (i32, i32) {
+fn rotate(delta: Delta) -> Delta {
     (-delta.1, delta.0)
 }
