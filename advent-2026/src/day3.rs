@@ -22,10 +22,10 @@ pub fn run() {
     }
 
     let first_answer = count_squares(&coords, &coords_vec, &lines, true);
-    println!("First Day 3 Answer: {first_answer}");
+    println!("Day 3, Part 1: {first_answer}");
 
     let second_answer = count_squares(&coords, &coords_vec, &lines, false);
-    println!("Second Day 3 Answer: {second_answer}");
+    println!("Day 3, Part 2: {second_answer}");
 }
 
 fn count_squares(coords: &HashSet<Coor>, coords_vec: &[Coor], lines: &[String], no_rotate: bool) -> usize {
@@ -35,17 +35,17 @@ fn count_squares(coords: &HashSet<Coor>, coords_vec: &[Coor], lines: &[String], 
         for top_right in coords_vec.iter().skip(i + 1) {
             if no_rotate && !(top_left.0 == top_right.0 && top_left.1 < top_right.1) {continue}
 
-            let delta_1 = delta(top_left.0, top_left.1, top_right.0, top_right.1);
+            let delta_1 = delta(*top_left, *top_right);
 
             let delta_2 = rotate(delta_1);
-            let bot_right = match apply_delta(top_right.0, top_right.1, delta_2, dims) {
+            let bot_right = match apply_delta(*top_right, delta_2, dims) {
                 Some(val) => val,
                 None => continue
             };
             if coords.get(&bot_right).is_none() {continue}
 
             let delta_3 = rotate(delta_2);
-            let bot_left = match apply_delta(bot_right.0, bot_right.1, delta_3, dims) {
+            let bot_left = match apply_delta(bot_right, delta_3, dims) {
                 Some(val) => val,
                 None => continue
             };
@@ -60,11 +60,12 @@ fn count_squares(coords: &HashSet<Coor>, coords_vec: &[Coor], lines: &[String], 
     squares.len()
 }
 
-fn delta(i: usize, j: usize, i2: usize, j2: usize) -> Delta {
-    (i2 as i32 - i as i32, j2 as i32 - j as i32)
+fn delta(coor1: Coor, coor2: Coor) -> Delta {
+    (coor2.0 as i32 - coor1.0 as i32, coor2.1 as i32 - coor1.1 as i32)
 }
 
-fn apply_delta(i: usize, j: usize, delta: Delta, dims: Coor) -> Option<Coor> {
+fn apply_delta(coor: Coor, delta: Delta, dims: Coor) -> Option<Coor> {
+    let (i, j) = coor;
     let new_i = match usize::try_from(i as i32 + delta.0) {
         Ok(val) => val,
         Err(_) => return None

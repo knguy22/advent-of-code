@@ -11,12 +11,12 @@ pub fn run() {
     let mut visited = HashSet::new();
     dfs(&buttons, &mut visited, 0, 0, true);
     let answer_1: u32 = visited.iter().sum();
-    println!("Day 5 Answer 1: {}", answer_1);
+    println!("Day 5, Part 1: {}", answer_1);
 
     visited.clear();
     dfs(&buttons, &mut visited, 0, 0, false);
     let answer_2: u32 = visited.iter().sum();
-    println!("Day 5 Answer 2: {}", answer_2);
+    println!("Day 5, Part 2: {}", answer_2);
 }
 
 fn dfs(buttons: &[String], visited: &mut HashSet<u32>, val: u32, depth: u32, max_depth_3: bool) {
@@ -37,7 +37,7 @@ fn dispatch(button: &str, mut val: u32) -> u32 {
     if button == "[bksp]" {
         return val / 10
     }
-    else if button == "[oct]" {
+    if button == "[oct]" {
         let mut new_val = 0;
         let mut i = 0;
         while val > 0 {
@@ -48,23 +48,20 @@ fn dispatch(button: &str, mut val: u32) -> u32 {
         return new_val
     }
     // [A->B]
-    match button.find("->") {
-        Some(idx) => {
-            let a: u32 = button[1..idx].parse().unwrap();
-            let b: u32 = button[(idx + 2)..(button.len() - 1)].parse().unwrap();
-            if val == 0 && a == 0 {return b}
+    if let Some(idx) = button.find("->") {
+        let a: u32 = button[1..idx].parse().unwrap();
+        let b: u32 = button[(idx + 2)..(button.len() - 1)].parse().unwrap();
+        if val == 0 && a == 0 {return b}
 
-            let mut new_val = 0;
-            let mut i = 0;
-            while val > 0 {
-                let used = if val % 10 == a {b} else {val % 10};
-                new_val += used * 10_u32.pow(i);
-                val /= 10;
-                i += 1;
-            }
-            return new_val
+        let mut new_val = 0;
+        let mut i = 0;
+        while val > 0 {
+            let used = if val % 10 == a {b} else {val % 10};
+            new_val += used * 10_u32.pow(i);
+            val /= 10;
+            i += 1;
         }
-        None => ()
+        return new_val
     }
 
     // [/A]

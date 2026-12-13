@@ -4,11 +4,11 @@ pub fn run() {
 
     let lines: Vec<String> = input.split("\n").map(|s| s.to_string()).collect();
     let answer_1 = lines.iter().fold(0, |acc, line| acc + minimized_len(line));
-    println!("First day 4 answer: {answer_1}");
+    println!("Day 4, Part 1: {answer_1}");
 
     let long_code: String = input.chars().filter(|c| *c != '\n').collect();
     let answer_2 = minimized_len(&long_code);
-    println!("Second day 4 answer: {answer_2}");
+    println!("Day 4, Part 2: {answer_2}");
 }
 
 fn minimized_len(code: &str) -> usize {

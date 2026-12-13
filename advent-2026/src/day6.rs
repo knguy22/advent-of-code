@@ -21,7 +21,7 @@ pub fn run() {
         }
     }
 
-    println!("{}", least_src);
+    println!("Day 6, Part 1: {}", least_src);
 }
 
 fn parse(input: &str) -> Graph {

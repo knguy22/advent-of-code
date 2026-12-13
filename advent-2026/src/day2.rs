@@ -1,21 +1,17 @@
-use std::fs;
-
-const INPUT_PATH: &str = "./files/day2.txt";
-
 #[allow(dead_code)]
 pub fn run() {
-    let content: String = fs::read_to_string(INPUT_PATH).unwrap();
+    let content = include_str!("../files/day2.txt");
     let color_order: String = String::from("roygbv");
     let distance = compute_distance(&color_order, &content);
-    println!("First Day 2 Answer: {distance}");
+    println!("Day 2, Part 1: {distance}");
 
     let best_color_order: String = String::from("rvbgyo"); // reverse order except r
     let best_content = reorder_content(&best_color_order, &content);
     let best_distance = compute_distance(&color_order, &best_content);
-    println!("Second Day 2 Answer: {best_distance}")
+    println!("Day 2, Part 2: {best_distance}")
 }
 
-fn reorder_content(color_order: &String, content: &str) -> String {
+fn reorder_content(color_order: &str, content: &str) -> String {
     let mut new_content: Vec<char> = String::from(content).chars().collect();
     new_content.sort_by(|&a, &b| {
         let a_prio = color_order.find(a).unwrap_or(69);
@@ -25,7 +21,7 @@ fn reorder_content(color_order: &String, content: &str) -> String {
     String::from_iter(new_content)
 }
 
-fn compute_distance(color_order: &String, content: &str) -> usize {
+fn compute_distance(color_order: &str, content: &str) -> usize {
     let mut distance: usize = 0;
     let mut curr_idx: usize = 0;
 
