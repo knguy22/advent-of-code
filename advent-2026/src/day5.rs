@@ -9,19 +9,29 @@ pub fn run() {
         .collect();
 
     let mut visited = HashSet::new();
-    dfs(&buttons, &mut visited, 0, 0);
-    let answer: u32 = visited.iter().sum();
-    println!("Day 5 Answer 1: {}", answer);
+    dfs(&buttons, &mut visited, 0, 0, true);
+    let answer_1: u32 = visited.iter().sum();
+    println!("Day 5 Answer 1: {}", answer_1);
+
+    visited.clear();
+    dfs(&buttons, &mut visited, 0, 0, false);
+    let answer_2: u32 = visited.iter().sum();
+    println!("Day 5 Answer 2: {}", answer_2);
 }
 
-fn dfs(buttons: &[String], visited: &mut HashSet<u32>, val: u32, depth: u32) {
+fn dfs(buttons: &[String], visited: &mut HashSet<u32>, val: u32, depth: u32, max_depth_3: bool) {
+    if !max_depth_3 && visited.get(&val).is_some() { return }
     visited.insert(val);
-    if depth == 3 { return }
+    if depth == 3 && max_depth_3 { return }
     for button in buttons {
-        dfs(buttons, visited, dispatch(button, val), depth + 1);
+        let new_val = dispatch(button, val);
+        dfs(buttons, visited, dispatch_with_guard(val, new_val), depth + 1, max_depth_3);
     }
 }
 
+fn dispatch_with_guard(prev: u32, now: u32) -> u32 {
+    return if now > 9999 {prev} else {now}
+}
 
 fn dispatch(button: &str, mut val: u32) -> u32 {
     if button == "[bksp]" {
