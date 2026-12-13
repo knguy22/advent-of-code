@@ -10,7 +10,11 @@ type Graph = HashMap<u32, HashSet<u32>>;
 pub fn run() {
     let input = include_str!("../files/day6.txt");
     let graph = parse(&input);
+    let answer_1 = part_1(&graph);
+    println!("Day 6, Part 1: {}", answer_1);
+}
 
+fn part_1(graph: &Graph) -> u32 {
     let mut least_dist = u32::MAX;
     let mut least_src = u32::MAX;
     for (&src, _) in graph.iter() {
@@ -20,8 +24,7 @@ pub fn run() {
             least_src = src;
         }
     }
-
-    println!("Day 6, Part 1: {}", least_src);
+    least_src
 }
 
 fn parse(input: &str) -> Graph {
@@ -45,8 +48,8 @@ fn dijkstra(graph: &Graph, src: u32) -> u32 {
     let mut dist = HashMap::new();
 
     // init
-    for conn in graph.get(&src).unwrap() {
-        heap.push(Reverse((1, conn)));
+    for dst in graph.get(&src).unwrap() {
+        heap.push(Reverse((1, dst)));
     }
 
     while let Some(Reverse((curr_dist, curr))) = heap.pop() {
@@ -54,8 +57,8 @@ fn dijkstra(graph: &Graph, src: u32) -> u32 {
         if *best_dist <= curr_dist {continue}
         *best_dist = curr_dist;
 
-        for conn in graph.get(&curr).unwrap() {
-            heap.push(Reverse((curr_dist + 1, conn)));
+        for dst in graph.get(&curr).unwrap() {
+            heap.push(Reverse((curr_dist + 1, dst)));
         }
     }
 
