@@ -24,13 +24,13 @@ fn dfs(buttons: &[String], visited: &mut HashSet<u32>, val: u32, depth: u32, max
     visited.insert(val);
     if depth == 3 && max_depth_3 { return }
     for button in buttons {
-        let new_val = dispatch(button, val);
-        dfs(buttons, visited, dispatch_with_guard(val, new_val), depth + 1, max_depth_3);
+        dfs(buttons, visited, dispatch_with_guard(button, val), depth + 1, max_depth_3);
     }
 }
 
-fn dispatch_with_guard(prev: u32, now: u32) -> u32 {
-    return if now > 9999 {prev} else {now}
+fn dispatch_with_guard(button: &str, val: u32) -> u32 {
+    let new_val = dispatch(button, val);
+    return if new_val <= 9999 {new_val} else {val}
 }
 
 fn dispatch(button: &str, mut val: u32) -> u32 {
