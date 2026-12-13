@@ -15,9 +15,12 @@ fn minimized_len(code: &str) -> usize {
     for size in 1..code.len() {
         let size_works = (0..size)
             .all( |offset| {
-                let mut key_union: u32 = code.chars().skip(offset).step_by(size).fold(0, |acc, c| acc | to_key(c));
-                key_union &= 0b111111; // exclude wildcard
-                key_union.count_ones() <= 1
+                let mut key_union: u32 = 0;
+                for key in code.chars().skip(offset).step_by(size) {
+                    key_union |= to_key(key);
+                    if key_union.count_ones() > 1 {return false}
+                }
+                true
             });
         if size_works {
             return size
@@ -34,7 +37,7 @@ fn to_key(color: char) -> u32 {
         'g' => 1 << 3,
         'b' => 1 << 4,
         'v' => 1 << 5,
-        '?' | '\n' => 1 << 6,
+        '?' | '\n' => 0,
         _ => unreachable!()
     }
 }
